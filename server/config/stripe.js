@@ -1,0 +1,7 @@
+import Stripe from "stripe";
+
+export const isStripeConfigured = Boolean(process.env.STRIPE_SECRET_KEY);
+
+export const stripeClient = isStripeConfigured
+  ? new Stripe(process.env.STRIPE_SECRET_KEY)
+  : null;
